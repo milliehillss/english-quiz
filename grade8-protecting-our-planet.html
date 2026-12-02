@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protecting Our Planet — Interactive Worksheet</title>
+<style>
+:root{--ink:#173d2b;--muted:#718477;--green:#159b58;--dark:#176b3e;--pale:#f4f8f1;--pink:#e85b91;--pinkp:#f9dce8;--line:#dce9df;--good:#dff4e5;--bad:#fde4eb}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--pale);font-family:Arial,sans-serif;color:var(--ink);line-height:1.55}main{max-width:900px;margin:auto}header{text-align:center;padding:25px 8px}h1{color:var(--dark);font-size:clamp(28px,5vw,42px);margin:8px 0}.tag{color:var(--green);font-weight:bold;letter-spacing:.13em;font-size:13px}.intro{background:#e4f3e8;border:2px solid var(--green);border-radius:14px;padding:10px 16px;display:inline-block}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 4px 15px #1c56300b}.card h2{color:var(--dark);margin:0 0 14px;font-size:22px}.sub{color:var(--muted);font-size:14px}.q{padding:13px 0;border-top:1px solid #edf2ed}.q:first-of-type{border-top:0}.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.opts button,.action{border:1px solid #b9d8c3;background:#f4faf5;color:var(--ink);border-radius:11px;padding:9px 13px;font-weight:600;cursor:pointer}.opts button:hover,.action:hover{border-color:var(--green)}button:disabled{cursor:default;opacity:.8}.correct{background:var(--good)!important;border-color:#50a86c!important}.wrong{background:var(--bad)!important;border-color:var(--pink)!important}.feedback{font-size:14px;margin-top:8px;font-weight:600}.feedback.good{color:#176b3e}.feedback.bad{color:#b52f65}input[type=text],textarea,select{width:100%;padding:10px 12px;border:1px solid #cbdccf;border-radius:10px;font:inherit;color:var(--ink);background:white}textarea{min-height:120px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field label{display:block;font-weight:bold;margin:0 0 5px}.action{background:var(--pink);color:white;border:0;padding:12px 18px}.result{padding:14px;border-radius:12px;background:#e4f3e8;margin-top:14px;font-weight:bold;display:none}.small{font-size:13px;color:var(--muted)}.reading{background:#f8fbf8;border-left:4px solid var(--green);padding:15px;border-radius:8px}.selfcheck{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.selfcheck input{margin-top:5px}.progress{height:8px;background:#e5eee7;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}@media(max-width:600px){body{padding:10px}.card{padding:17px}}
+</style></head>
+<body><main>
+<header><div class="tag">ENGLISH · GRADE 8</div><h1>🌍 PROTECTING OUR PLANET</h1><p class="intro">Interactive lesson worksheet · Рабочий лист с мгновенной проверкой</p></header>
+<section class="card"><div class="grid"><div class="field"><label for="student">Имя ученика</label><input id="student" type="text" placeholder="Введите имя"></div><div><b>Как работать</b><p class="sub">Выбирай ответы — проверка появится сразу. В заданиях с собственным ответом используй кнопку «Показать пример» или чек-лист самопроверки.</p></div></div><div class="progress"><div class="bar" id="progress"></div></div><p class="small" id="progressText">Выполнено заданий: 0</p></section>
+
+<section class="card" id="vocab"><h2>1. VOCABULARY REVIEW</h2><p class="sub">A. Впиши английский перевод. Регистр букв не важен.</p>
+<div class="grid">
+<div class="field"><label>1. окружающая среда</label><input class="textcheck" data-answer="environment" placeholder="English word"></div><div class="field"><label>2. важный</label><input class="textcheck" data-answer="important" placeholder="English word"></div><div class="field"><label>3. однако</label><input class="textcheck" data-answer="however" placeholder="English word"></div><div class="field"><label>4. нуждаться</label><input class="textcheck" data-answer="need" placeholder="English word"></div><div class="field"><label>5. следует / нужно</label><input class="textcheck" data-answer="should" placeholder="English word"></div><div class="field"><label>6. защищать</label><input class="textcheck" data-answer="protect" placeholder="English word"></div><div class="field"><label>7. каждый</label><input class="textcheck" data-answer="everyone" placeholder="English word"></div><div class="field"><label>8. из-за</label><input class="textcheck" data-answer="due to" placeholder="English word"></div>
+</div><button class="action" onclick="checkTextInputs()">Проверить перевод</button><div class="feedback" id="vocabFeedback" aria-live="polite"></div>
+<p class="sub">B. Соедини слова с переводом.</p><div id="matching"></div><div class="feedback" id="matchFeedback" aria-live="polite"></div>
+</section>
+
+<section class="card"><h2>2. USEFUL PHRASES</h2><p>Заполни пропуски словами из списка: <b>electricity · planet · plastic · lights · bags · clean</b></p>
+<div id="phrases"></div><button class="action" onclick="checkPhrases()">Проверить фразы</button><div class="feedback" id="phraseFeedback" aria-live="polite"></div></section>
+
+<section class="card"><h2>3. READING COMPREHENSION</h2><div class="reading"><h3>SMALL CHANGES, BIG DIFFERENCE</h3>
+<p>Our planet is our home. We need clean air, fresh water and green forests. But today, the environment has many problems. There is too much rubbish, plastic and pollution.</p>
+<p>There are many easy ways to protect nature. First, we should recycle paper, plastic and glass. This helps reduce waste. Second, we should save water and electricity. We can turn off the lights and close the tap when we don't need water.</p>
+<p>It is also important to use less plastic. Reusable bags and bottles are better for the environment. People should keep parks and streets clean. Everyone can do something good for our planet.</p>
+<p>Small actions are important. If we work together, we can make the Earth a cleaner and better place!</p></div>
+<p class="sub">A. Ответь полными предложениями. Затем нажми «Показать пример ответа» для самопроверки.</p>
+<div id="readingQs"></div></section>
+
+<section class="card"><h2>4. GRAMMAR: SHOULD / SHOULDN'T</h2><p class="sub">Выбери правильный вариант. Ответ проверяется сразу.</p><div id="grammar"></div></section>
+
+<section class="card"><h2>5. SPEAKING: LET'S DISCUSS!</h2><p>Ответь устно. Постарайся использовать новую лексику и should / shouldn't.</p><ol><li>How can we protect our planet?</li><li>Should people recycle plastic? Why?</li><li>What should we do to keep our city clean?</li><li>Do you use reusable bags or bottles? Why?</li><li>What environmental problems can you see in your town?</li></ol><p class="sub"><b>Useful expressions:</b> I think we should… · In my opinion… · We shouldn't… · We can help by… · It is important to…</p></section>
+
+<section class="card"><h2>6. WRITING: MY PLANET, MY RESPONSIBILITY</h2><p>Напиши 8–10 предложений о том, как мы можем защитить планету. Используй минимум 5 слов из урока, 2 предложения с should / shouldn't и 2 полезные фразы.</p><textarea id="writing" placeholder="Write your paragraph here..."></textarea><p class="small" id="wordCount">Слов: 0</p><div id="writingChecks"></div></section>
+
+<section class="card"><h2>7. SELF-CHECK</h2><div id="self"></div><div class="field"><label for="learned">One new thing I learned today:</label><input id="learned" type="text"></div><div class="field" style="margin-top:10px"><label for="practice">One thing I want to practise more:</label><input id="practice" type="text"></div><button class="action" onclick="finish()">Завершить урок и посмотреть результат</button><div class="result" id="finalResult" aria-live="polite"></div></section>
+<footer>Keep learning. Small actions make a big difference! 🌱</footer>
+</main>
+<script>
+const matchingData=[["recycle","перерабатывать"],["reuse","использовать повторно"],["reduce","уменьшать"],["waste","отходы"],["reusable","многоразовый"],["energy","энергия"],["turn off","выключать"],["recycling bin","контейнер для переработки"]];
+const phraseData=[["protect our","planet"],["recycle paper and","plastic"],["save","electricity"],["turn off the","lights"],["use reusable","bags"],["keep the city","clean"]];
+const grammarData=[
+["We ___ protect nature.","should","shouldn't","We should protect nature. We give positive advice."],
+["People ___ throw rubbish into rivers.","shouldn't","should","We shouldn't throw rubbish into rivers. It harms the environment."],
+["You ___ turn off the lights.","should","shouldn't","You should turn off the lights to save electricity."],
+["We ___ waste water.","shouldn't","should","We shouldn't waste water. Water is important."],
+["Everyone ___ help the planet.","should","shouldn't","Everyone should help the planet."]
+];
+const readingData=[
+["What problems does our planet have?","Our planet has problems such as rubbish, plastic and pollution."],
+["What materials can we recycle?","We can recycle paper, plastic and glass."],
+["How can we save electricity?","We can turn off the lights."],
+["Why are reusable bags better for the environment?","They help us use less plastic."],
+["What can everyone do to protect the planet?","Everyone can recycle, save water and electricity, and keep parks and streets clean."]
+];
+let completed=0, total=0, score=0;
+function updateProgress(){document.getElementById("progress").style.width=(total?completed/total*100:0)+"%";document.getElementById("progressText").textContent="Выполнено заданий: "+completed+" из "+total}
+function countTask(){total++;updateProgress()}
+function makeChoice(container,question,options,answer,explain){countTask();let q=document.createElement("div");q.className="q";q.innerHTML="<b>"+question+"</b>";let row=document.createElement("div");row.className="opts";let fb=document.createElement("div");fb.className="feedback";options.forEach(opt=>{let b=document.createElement("button");b.textContent=opt;b.onclick=()=>{if(row.dataset.done)return;row.dataset.done="1";completed++;let ok=opt===answer;if(ok)score++;b.classList.add(ok?"correct":"wrong");if(!ok)[...row.children].forEach(x=>{if(x.textContent===answer)x.classList.add("correct")});[...row.children].forEach(x=>x.disabled=true);fb.className="feedback "+(ok?"good":"bad");fb.textContent=(ok?"Верно! ":"Не совсем. ") + explain;updateProgress()};row.appendChild(b)});q.append(row,fb);container.appendChild(q)}
+matchingData.forEach((v,i)=>{});
+const match=document.getElementById("matching");
+matchingData.forEach(([en,ru],i)=>{let d=document.createElement("div");d.className="field";d.style.margin="8px 0";d.innerHTML="<label>"+(i+1)+". "+en+"</label>";let s=document.createElement("select");s.dataset.answer=ru;s.innerHTML='<option value="">Выбери перевод…</option>'+matchingData.map(x=>'<option>'+x[1]+'</option>').join("");d.appendChild(s);match.appendChild(d);countTask()});
+document.getElementById("phrases").innerHTML=phraseData.map((p,i)=>'<div class="field" style="margin:9px 0"><label>'+(i+1)+'. '+p[0]+'</label><input class="phrasecheck" data-answer="'+p[1]+'" placeholder="Missing word or phrase"></div>').join("");
+readingData.forEach((r,i)=>{let d=document.createElement("div");d.className="q";d.innerHTML="<b>"+(i+1)+". "+r[0]+"</b><textarea placeholder='Write your answer...'></textarea><button class='opts action' type='button'>Показать пример ответа</button><p class='feedback' hidden></p>";let b=d.querySelector("button");b.onclick=()=>{let p=d.querySelector("p");p.hidden=false;p.textContent="Пример: "+r[1]};document.getElementById("readingQs").appendChild(d)});
+grammarData.forEach((g,i)=>makeChoice(document.getElementById("grammar"),(i+1)+". "+g[0],[g[1],g[2]],g[1],g[3]));
+function checkTextInputs(){let n=0,ok=0;document.querySelectorAll(".textcheck").forEach(x=>{n++;let yes=x.value.trim().toLowerCase()===x.dataset.answer;x.style.borderColor=yes?"#50a86c":"#e85b91";if(yes)ok++});document.getElementById("vocabFeedback").textContent="Правильно: "+ok+" из "+n;completed+=n;score+=ok;updateProgress()}
+function checkPhrases(){let n=0,ok=0;document.querySelectorAll(".phrasecheck").forEach(x=>{n++;let yes=x.value.trim().toLowerCase()===x.dataset.answer;x.style.borderColor=yes?"#50a86c":"#e85b91";if(yes)ok++});document.getElementById("phraseFeedback").textContent="Правильно: "+ok+" из "+n;completed+=n;score+=ok;updateProgress()}
+document.getElementById("writing").addEventListener("input",e=>{let words=e.target.value.trim().split(/\s+/).filter(Boolean);document.getElementById("wordCount").textContent="Слов: "+(e.target.value.trim()?words.length:0)+" · Рекомендуется 8–10 предложений"});
+document.getElementById("writingChecks").innerHTML=["В тексте 8–10 предложений","Использовано минимум 5 слов из урока","Есть минимум 2 предложения с should / shouldn't","Есть минимум 2 полезные фразы"].map(x=>'<label class="selfcheck"><input type="checkbox"> '+x+'</label>').join("");
+document.getElementById("self").innerHTML=["I can translate the new vocabulary.","I can use the phrases about protecting the planet.","I can understand the reading text.","I can use should and shouldn't.","I can give advice about protecting the environment."].map(x=>'<label class="selfcheck"><input type="checkbox"> '+x+'</label>').join("");
+document.querySelectorAll("#matching select").forEach(s=>s.addEventListener("change",()=>{if(s.value){s.style.borderColor=s.value===s.dataset.answer?"#50a86c":"#e85b91"}}));
+function finish(){let name=document.getElementById("student").value.trim()||"Ученик";let wordCount=document.getElementById("writing").value.trim().split(/\s+/).filter(Boolean).length;let writingChecks=[...document.querySelectorAll("#writingChecks input")].filter(x=>x.checked).length;let selfChecks=[...document.querySelectorAll("#self input")].filter(x=>x.checked).length;let result=document.getElementById("finalResult");result.style.display="block";result.innerHTML="<b>"+name+", урок завершён!</b><br>Баллы за задания с автоматической проверкой: "+score+".<br>Проверь также письменные ответы и отметь критерии письма.<br>В письменной работе: "+wordCount+" слов. Самооценка: "+selfChecks+"/5. Критерии письма отмечены: "+writingChecks+"/4.";result.scrollIntoView({behavior:"smooth",block:"center"})}
+updateProgress();
+</script></body></html>
