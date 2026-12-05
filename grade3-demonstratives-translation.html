@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 2 · This / That / These / Those · 3 класс</title>
+<style>
+:root{--ink:#203d2d;--muted:#75877b;--green:#159b58;--green-dark:#176b3e;--mint:#e1f4e9;--pale:#f4f8f1;--pink:#e85b91;--line:#dce9df;--lavender:#e5ddf5}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--pale);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}main{max-width:560px;margin:0 auto}
+header{text-align:center;padding:12px 0 18px}.tag{font-size:13px;letter-spacing:.08em;font-weight:800;color:var(--green)}
+h1{font-size:clamp(27px,7vw,36px);line-height:1.12;margin:8px 0 10px;color:var(--green-dark)}
+header p{margin:0 auto;color:var(--ink);background:#e4f3e8;border:2px solid var(--green);border-radius:14px;padding:12px;font-size:15px}
+.panel{background:#fff;border:2px solid var(--pink);border-radius:17px;padding:17px 15px;margin:15px 0;box-shadow:0 3px 0 #f1d8e2;overflow:hidden}
+.panel h2{font-size:17px;margin:-17px -15px 14px;padding:13px 16px;background:var(--pink);color:#fff}
+.note{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 12px}
+#studentName,.answer{width:100%;padding:13px;border:2px solid var(--lavender);border-radius:12px;font-size:16px;color:var(--ink);background:#fff}
+.task{padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}
+.question{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 10px}
+.feedback{font-size:13px;min-height:18px;margin-top:7px;line-height:1.4}
+button{width:100%;border:0;border-radius:14px;padding:15px 18px;font-weight:700;font-size:16px;cursor:pointer;background:#f4b4ca;color:#fff;box-shadow:0 3px 0 #e9d7de}
+button:disabled{opacity:.55;cursor:default}
+#result{display:none;font-size:17px;font-weight:700;padding:16px;background:var(--mint);color:var(--green-dark);border-radius:14px;margin-top:12px}
+#sendStatus{text-align:center;color:#69778d;font-size:14px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(min-width:700px){body{padding:24px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="tag">АНГЛИЙСКИЙ ЯЗЫК · 3 КЛАСС · ЗАДАНИЕ 2</div>
+<h1>This / That / These / Those ⭐</h1>
+<p>Переведи предложения с русского на английский. Вспомни, когда мы используем this, that, these и those.</p>
+</header>
+<section class="panel">
+<h2>Имя ученика</h2>
+<p class="note">Напиши своё имя, чтобы учитель знал, кто выполнил задание.</p>
+<input id="studentName" type="text" placeholder="Имя ученика">
+</section>
+<section class="panel">
+<h2>Переведи на английский</h2>
+<p class="note">Впиши полный перевод каждого предложения. Подсказок во время выполнения нет.</p>
+<div id="tasks"></div>
+</section>
+<div style="margin:20px 0">
+<button id="finish">Завершить и отправить результат учителю</button>
+<div id="sendStatus" aria-live="polite"></div>
+</div>
+<div id="result" role="status" aria-live="polite"></div>
+<footer>Молодец! Продолжай учить английский! 🌈</footer>
+</main>
+<script>
+const tasks=[
+{q:'1. Это моя книга.',a:'This is my book.'},
+{q:'2. То моя собака.',a:'That is my dog.'},
+{q:'3. Эти яблоки красные.',a:'These apples are red.'},
+{q:'4. Те кошки чёрные.',a:'Those cats are black.'},
+{q:'5. Эта сумка большая.',a:'This bag is big.'},
+{q:'6. Тот мальчик мой брат.',a:'That boy is my brother.'},
+{q:'7. Эти карандаши синие.',a:'These pencils are blue.'},
+{q:'8. Те машины новые.',a:'Those cars are new.'},
+{q:'9. Это мой мяч.',a:'This is my ball.'},
+{q:'10. Те птицы маленькие.',a:'Those birds are small.'}
+];
+const WEBHOOK='https://script.google.com/macros/s/AKfycbyTfcFy04_nknCXaI1bhrIi19NRu_jGHfF8IoqnlxBwSLS3vq3kaw62qME0J2dgGcKxAw/exec';
+let submitted=false;
+const root=document.getElementById('tasks');
+tasks.forEach((task,i)=>{
+ const wrap=document.createElement('div');wrap.className='task';
+ const q=document.createElement('div');q.className='question';q.textContent=task.q;
+ const input=document.createElement('input');input.className='answer';input.id='answer-'+i;input.placeholder='Напиши перевод на английском';input.autocomplete='off';
+ const feedback=document.createElement('div');feedback.className='feedback';feedback.id='feedback-'+i;
+ wrap.append(q,input,feedback);root.appendChild(wrap);
+});
+document.getElementById('finish').addEventListener('click',async()=>{
+ if(submitted)return;
+ const name=document.getElementById('studentName').value.trim();
+ const status=document.getElementById('sendStatus');
+ if(!name){status.textContent='Сначала напиши имя ученика.';document.getElementById('studentName').focus();return;}
+ submitted=true;document.getElementById('finish').disabled=true;
+ let score=0;const details=[];
+ const normalize=value=>value.toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+ tasks.forEach((task,i)=>{
+  const input=document.getElementById('answer-'+i);const selected=input.value.trim();
+  const correct=normalize(selected)===normalize(task.a);if(correct)score++;
+  input.disabled=true;
+  const feedback=document.getElementById('feedback-'+i);
+  feedback.textContent=(correct?'✓ Верно! ':'✗ Правильный ответ: ')+task.a;
+  feedback.style.color=correct?'#176b3e':'#b04468';
+  details.push({question:task.q,selected:selected||'Нет ответа',answer:task.a,correct:task.a,isCorrect:correct});
+ });
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').textContent='Твой результат: '+score+' из '+tasks.length+' 🌟';
+ status.textContent='Отправляем ответы учителю…';
+ const payload={name,quiz:'3 класс — Задание 2: This / That / These / Those (перевод)',score:score+'/'+tasks.length,answers:details};
+ try{await fetch(WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});status.textContent='Результат отправлен учителю. Спасибо за работу!';}
+ catch(e){status.textContent='Не удалось отправить результат. Проверь интернет.';}
+});
+</script>
+</body></html>
