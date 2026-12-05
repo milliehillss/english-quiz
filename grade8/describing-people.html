@@ -66,7 +66,7 @@ async function sendResults(){
   const cardLines = Object.keys(cardResults).length
     ? Object.entries(cardResults).sort((a,b)=>Number(a[0])-Number(b[0])).map(([idx,r])=>'Карточка ('+vocab[Number(idx)][1]+'): ответ ученика — "'+(r.answer||'пусто')+'"; правильный ответ — "'+r.correct+'"; '+(r.ok?'верно':'неверно')).join('\n')
     : 'Карточки: пока не выполнялись.';
-  const quizLines = qs.map((q,i)=>{const answer=document.getElementById('v'+i).value.trim();return answer?(i+1)+'. '+q[1]+' → '+answer+' ('+(answer.toLowerCase().replace(/^a |^an /,'').replace(/\\s+/g,' ')===q[0].toLowerCase().replace(/^a |^an /,'')?'верно':'неверно')+')':null;}).filter(Boolean);
+  const quizLines = qs.map((q,i)=>{const answer=document.getElementById('v'+i).value.trim();return answer?(i+1)+'. '+q[1]+' → '+answer+' ('+(answer.toLowerCase().replace(/^a |^an /,'').replace(/\s+/g,' ')===q[0].toLowerCase().replace(/^a |^an /,'')?'верно':'неверно')+')':null;}).filter(Boolean);
   const grammarLines = grammar.map((q,i)=>{const v=document.getElementById('g'+i).value;const selected=v===''?'':q[Number(v)+1];const correctIndex=[0,1,0,1,0,1][i];return selected?(i+1)+'. '+q[0]+' → '+selected+' ('+(Number(v)===correctIndex?'верно':'неверно')+')':null;}).filter(Boolean);
   const translationLines=[1,2,3].map(i=>{const v=document.getElementById('tr'+i).value.trim();return v?(i+'. '+document.querySelector('#tr'+i).parentElement.childNodes[0].textContent.trim()+' → '+v):null;}).filter(Boolean);
   const writingText=document.getElementById('writing').value.trim();
