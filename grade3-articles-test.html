@@ -88,12 +88,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
   <div id="mixed"></div>
 </section>
 
-<section class="panel">
-  <h2>4. Переведи с русского на английский</h2>
-  <p class="note">Прочитай предложение и напиши его по-английски. Подсказок не будет — вспомни слова this, that, these и those самостоятельно.</p>
-  <div id="translation"></div>
-</section>
-
 <div class="actions">
   <button class="primary" id="check">Завершить и отправить результат учителю</button>
   <div id="sendStatus" style="width:100%;text-align:center;color:#69778d;font-size:14px" aria-live="polite"></div>
@@ -154,18 +148,6 @@ mixed: [
   'These используем для нескольких предметов рядом. Flowers — цветы, это множественное число.'
 ]
 };
-const translations = [
-{q:'1. Это моя книга.',a:'This is my book.'},
-{q:'2. То моя собака.',a:'That is my dog.'},
-{q:'3. Эти яблоки красные.',a:'These apples are red.'},
-{q:'4. Те кошки чёрные.',a:'Those cats are black.'},
-{q:'5. Эта сумка большая.',a:'This bag is big.'},
-{q:'6. Тот мальчик мой брат.',a:'That boy is my brother.'},
-{q:'7. Эти карандаши синие.',a:'These pencils are blue.'},
-{q:'8. Те машины новые.',a:'Those cars are new.'},
-{q:'9. Это мой мяч.',a:'This is my ball.'},
-{q:'10. Те птицы маленькие.',a:'Those birds are small.'}
-];
 const answers = new Map();
 const locked = new Set();
 const WEBHOOK = 'https://script.google.com/macros/s/AKfycbyTfcFy04_nknCXaI1bhrIi19NRu_jGHfF8IoqnlxBwSLS3vq3kaw62qME0J2dgGcKxAw/exec';
@@ -191,29 +173,6 @@ function selectAnswer(group,index,button){
     ? '✓ Верно! '+explanations[group.id][index]
     : '✗ Не совсем. Правильный ответ: '+item.a+'. '+explanations[group.id][index];
   feedback.style.color=isCorrect?'#176b3e':'#b04468';
-}
-function renderTranslations(){
-  const root=document.getElementById('translation');
-  root.replaceChildren();
-  translations.forEach((item,index)=>{
-    const wrap=document.createElement('div');
-    wrap.className='task';
-    const q=document.createElement('div');
-    q.className='question';
-    q.textContent=item.q;
-    const input=document.createElement('input');
-    input.type='text';
-    input.className='translation-answer';
-    input.id='translation-'+index;
-    input.placeholder='Напиши перевод на английском';
-    input.autocomplete='off';
-    input.style.cssText='width:100%;padding:13px;border:2px solid var(--lavender);border-radius:12px;font-size:16px;color:var(--ink);background:#fff';
-    const feedback=document.createElement('div');
-    feedback.className='feedback';
-    feedback.id='translation-feedback-'+index;
-    wrap.append(q,input,feedback);
-    root.appendChild(wrap);
-  });
 }
 function render(){
   groups.forEach(group=>{
@@ -246,7 +205,6 @@ function render(){
       root.appendChild(wrap);
     });
   });
-  renderTranslations();
 }
 async function check(){
  if(submitted){document.getElementById('sendStatus').textContent='Попытка уже использована.';return;}
@@ -256,7 +214,6 @@ async function check(){
  document.querySelectorAll('.option').forEach(b=>b.disabled=true);
  document.getElementById('check').disabled=true;
  let total=0,score=0;
- const translationResults=[];
  groups.forEach(group=>{
   group.items.forEach((item,index)=>{
    total++;const key=group.id+':'+index;const chosen=answers.get(key);const wrap=document.getElementById(group.id).children[index];
@@ -270,22 +227,9 @@ async function check(){
    }
   });
  });
- translations.forEach((item,index)=>{
-  total++;
-  const input=document.getElementById('translation-'+index);
-  const chosen=input.value.trim();
-  const normalize=value=>value.toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
-  const isCorrect=normalize(chosen)===normalize(item.a);
-  if(isCorrect) score++;
-  input.disabled=true;
-  const feedback=document.getElementById('translation-feedback-'+index);
-  feedback.textContent=(isCorrect?'✓ Верно! ':'✗ Правильный ответ: ')+item.a;
-  feedback.style.color=isCorrect?'#176b3e':'#b04468';
-  translationResults.push({question:item.q,selected:chosen||'Нет ответа',answer:item.a,correct:item.a,isCorrect});
- });
  const result=document.getElementById('result');result.style.display='block';
  result.textContent='Твой результат: '+score+' из '+total+' 🌟';
- const payload={name:student,quiz:'3 класс — артикли a/an и указательные слова',score:score+'/'+total,answers:[...groups.flatMap(group=>group.items.map((item,index)=>({question:item.q,selected:answers.get(group.id+':'+index)||'Нет ответа',answer:answers.get(group.id+':'+index)||'Нет ответа',correct:item.a,isCorrect:(answers.get(group.id+':'+index)||'').toLowerCase()===item.a.toLowerCase()}))),...translationResults]};
+ const payload={name:student,quiz:'3 класс — артикли a/an и указательные слова',score:score+'/'+total,answers:groups.flatMap(group=>group.items.map((item,index)=>({question:item.q,selected:answers.get(group.id+':'+index)||'Нет ответа',answer:answers.get(group.id+':'+index)||'Нет ответа',correct:item.a,isCorrect:(answers.get(group.id+':'+index)||'').toLowerCase()===item.a.toLowerCase()})))};
  document.getElementById('sendStatus').textContent='Отправляем ответы учителю…';
  try{await fetch(WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});document.getElementById('sendStatus').textContent='Результат отправлен учителю. Спасибо за работу!';}catch(e){document.getElementById('sendStatus').textContent='Не удалось отправить результат. Проверь интернет и попробуй ещё раз.';}
 }
