@@ -67,7 +67,7 @@ async function sendResults(){
   const cardsCorrect=Object.values(cardResults).filter(Boolean).length;
   const quiz=document.getElementById('quizResult').hidden?'Не проверен':document.getElementById('quizResult').textContent;
   const grammarScore=document.getElementById('grammarResult').hidden?'Не проверена':document.getElementById('grammarResult').textContent;
-  const translations=[1,2,3].map(i=>{const v=document.getElementById('tr'+i).value.trim();return v?'Задание '+i+': '+v:'Задание '+i+': нет ответа';}).join('\\n');
+  const translations=[1,2,3].map(i=>{const v=document.getElementById('tr'+i).value.trim();return v?'Задание '+i+': '+v:'Задание '+i+': нет ответа';}).join('\n');
   const writingText=document.getElementById('writing').value.trim()||'Не выполнено';
   const writingCheck=document.getElementById('writingResult').hidden?'Не проверено':document.getElementById('writingResult').textContent;
   const report=[
@@ -78,7 +78,7 @@ async function sendResults(){
     translations,
     'Writing — проверка: '+writingCheck,
     'Текст Writing: '+writingText
-  ].join('\\n');
+  ].join('\n');
   button.disabled=true;button.textContent='Отправляем…';status.hidden=false;status.textContent='Отправляем результаты…';
   try{
     const response=await fetch('https://english-quiz-results.vercel.app/api/send-result',{
@@ -91,5 +91,6 @@ async function sendResults(){
     status.textContent='Не удалось отправить результат: '+error.message+'. Попробуй позже или сообщи преподавателю.';
   }finally{button.disabled=false;button.textContent='Отправить результат в Telegram';}
 }
-\nbuildQuiz();buildGrammar();
+
+buildQuiz();buildGrammar();
 </script></body></html>
