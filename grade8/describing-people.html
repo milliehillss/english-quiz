@@ -42,7 +42,7 @@ let order=[],pos=0,cardResults={};
 function startCards(){order=[...vocab.keys()].sort(()=>Math.random()-.5);pos=0;cardResults={};document.getElementById('wordHelp').hidden=true;document.getElementById('cards').hidden=false;renderCard()}
 function finishCards(){document.getElementById('cards').hidden=true;document.getElementById('wordHelp').hidden=false}
 function renderCard(){document.getElementById('cardCount').textContent='Карточка '+(pos+1)+' из '+order.length;document.getElementById('cardWord').textContent=vocab[order[pos]][1];document.getElementById('cardAnswer').value='';document.getElementById('cardFeedback').textContent='';document.getElementById('cardAnswer').focus()}
-function checkCard(){let answer=document.getElementById('cardAnswer').value.trim().toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' '),correct=vocab[order[pos]][0].toLowerCase().replace(/[.,!?]/g,'');let ok=answer===correct;cardResults[order[pos]]=ok;document.getElementById('cardFeedback').textContent=ok?'✓ Правильно!':'Пока неверно. Попробуй ещё раз.'}
+function checkCard(){let answer=document.getElementById('cardAnswer').value.trim().toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' '),correct=vocab[order[pos]][0].toLowerCase().replace(/[.,!?]/g,'');let ok=answer===correct;cardResults[order[pos]]={answer:document.getElementById('cardAnswer').value.trim(),correct:vocab[order[pos]][0],ok};document.getElementById('cardFeedback').textContent=ok?'✓ Правильно!':'Пока неверно. Попробуй ещё раз.'}
 function nextCard(){pos=(pos+1)%order.length;renderCard()}
 const qs=[["tall","высокий"],["curly hair","кудрявые волосы"],["bald","лысый"],["a moustache","усы"],["friendly","дружелюбный"],["clever","умный"],["hardworking","трудолюбивый"],["confident","уверенный в себе"]];
 function buildQuiz(){document.getElementById('quiz').innerHTML=qs.map((q,i)=>'<div class="quiz-item"><p>'+(i+1)+'. '+q[1]+'</p><input class="quiz-answer" id="v'+i+'" autocomplete="off" placeholder="Ответ на английском"><div class="feedback" id="vf'+i+'"></div></div>').join('')}
@@ -63,22 +63,33 @@ async function sendResults(){
   const status=document.getElementById('sendResultStatus');
   const button=document.getElementById('sendResultButton');
   if(!name){status.hidden=false;status.textContent='Сначала впиши имя ребёнка в начале рабочего листа.';document.getElementById('studentName').focus();return;}
-  const cardsDone=Object.keys(cardResults).length;
-  const cardsCorrect=Object.values(cardResults).filter(Boolean).length;
-  const quiz=document.getElementById('quizResult').hidden?'Не проверен':document.getElementById('quizResult').textContent;
-  const grammarScore=document.getElementById('grammarResult').hidden?'Не проверена':document.getElementById('grammarResult').textContent;
-  const translations=[1,2,3].map(i=>{const v=document.getElementById('tr'+i).value.trim();return v?'Задание '+i+': '+v:'Задание '+i+': нет ответа';}).join('\n');
-  const writingText=document.getElementById('writing').value.trim()||'Не выполнено';
-  const writingCheck=document.getElementById('writingResult').hidden?'Не проверено':document.getElementById('writingResult').textContent;
+  const cardLines = Object.keys(cardResults).length
+    ? Object.entries(cardResults).sort((a,b)=>Number(a[0])-Number(b[0])).map(([idx,r])=>'Карточка ('+vocab[Number(idx)][1]+'): ответ ученика — "'+(r.answer||'пусто')+'"; правильный ответ — "'+r.correct+'"; '+(r.ok?'верно':'неверно')).join('\n')
+    : 'Карточки: пока не выполнялись.';
+  const quizLines = qs.map((q,i)=>{const answer=document.getElementById('v'+i).value.trim();return answer?(i+1)+'. '+q[1]+' → '+answer+' ('+(answer.toLowerCase().replace(/^a |^an /,'').replace(/\\s+/g,' ')===q[0].toLowerCase().replace(/^a |^an /,'')?'верно':'неверно')+')':null;}).filter(Boolean);
+  const grammarLines = grammar.map((q,i)=>{const v=document.getElementById('g'+i).value;const selected=v===''?'':q[Number(v)+1];const correctIndex=[0,1,0,1,0,1][i];return selected?(i+1)+'. '+q[0]+' → '+selected+' ('+(Number(v)===correctIndex?'верно':'неверно')+')':null;}).filter(Boolean);
+  const translationLines=[1,2,3].map(i=>{const v=document.getElementById('tr'+i).value.trim();return v?(i+'. '+document.querySelector('#tr'+i).parentElement.childNodes[0].textContent.trim()+' → '+v):null;}).filter(Boolean);
+  const writingText=document.getElementById('writing').value.trim();
+  const writingCheck=document.getElementById('writingResult').hidden?'Проверка ещё не запускалась':document.getElementById('writingResult').textContent;
   const report=[
-    'Карточки: '+cardsCorrect+' правильных из '+cardsDone+' проверенных (всего 20)',
-    'Vocabulary quiz: '+quiz,
-    'Grammar: '+grammarScore,
-    'Перевод:',
-    translations,
-    'Writing — проверка: '+writingCheck,
-    'Текст Writing: '+writingText
-  ].join('\n');
+    '1. КАРТОЧКИ (перевод с русского на английский):',
+    cardLines,
+    '',
+    '2. VOCABULARY QUIZ:',
+    quizLines.length?quizLines.join('\\n'):'Раздел пока не заполнен.',
+    '',
+    '3. GRAMMAR:',
+    grammarLines.length?grammarLines.join('\\n'):'Раздел пока не заполнен.',
+    '',
+    '4. TRANSLATION:',
+    translationLines.length?translationLines.join('\\n'):'Раздел пока не заполнен.',
+    '',
+    '5. SPEAKING: устное задание, ответы в листе не записываются.',
+    '',
+    '6. WRITING:',
+    writingText?'Текст ученика:\\n'+writingText:'Текст пока не написан.',
+    'Проверка: '+writingCheck
+  ].join('\\n');
   button.disabled=true;button.textContent='Отправляем…';status.hidden=false;status.textContent='Отправляем результаты…';
   try{
     const response=await fetch('https://english-quiz-results.vercel.app/api/send-result',{
