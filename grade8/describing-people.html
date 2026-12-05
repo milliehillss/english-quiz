@@ -76,20 +76,20 @@ async function sendResults(){
     cardLines,
     '',
     '2. VOCABULARY QUIZ:',
-    quizLines.length?quizLines.join('\\n'):'Раздел пока не заполнен.',
+    quizLines.length?quizLines.join('\n'):'Раздел пока не заполнен.',
     '',
     '3. GRAMMAR:',
-    grammarLines.length?grammarLines.join('\\n'):'Раздел пока не заполнен.',
+    grammarLines.length?grammarLines.join('\n'):'Раздел пока не заполнен.',
     '',
     '4. TRANSLATION:',
-    translationLines.length?translationLines.join('\\n'):'Раздел пока не заполнен.',
+    translationLines.length?translationLines.join('\n'):'Раздел пока не заполнен.',
     '',
     '5. SPEAKING: устное задание, ответы в листе не записываются.',
     '',
     '6. WRITING:',
-    writingText?'Текст ученика:\\n'+writingText:'Текст пока не написан.',
+    writingText?'Текст ученика:\n'+writingText:'Текст пока не написан.',
     'Проверка: '+writingCheck
-  ].join('\\n');
+  ].join('\n');
   button.disabled=true;button.textContent='Отправляем…';status.hidden=false;status.textContent='Отправляем результаты…';
   try{
     const response=await fetch('https://english-quiz-results.vercel.app/api/send-result',{
