@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 8 · Describing People</title>
+<style>
+details.word-help{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:12px}details.word-help summary{cursor:pointer;color:var(--dark);font-weight:700}#cardAnswer,.quiz-answer{width:min(100%,420px);padding:11px;border:1px solid #cbdccc;border-radius:10px;font:16px Arial;color:var(--ink)}
+:root{--ink:#173d2b;--muted:#718477;--green:#159b58;--dark:#176b3e;--pale:#f4f8f1;--pink:#e85b91;--lav:#e5ddf5;--line:#dce9df}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--pale);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}main{max-width:900px;margin:auto}.top{text-align:center;padding:22px 8px}.tag{font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--green)}h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:9px 0;color:var(--dark)}.sub{display:inline-block;background:#e4f3e8;border:2px solid var(--green);border-radius:14px;padding:8px 16px}.meta{color:var(--muted);font-size:14px;margin-top:12px}.panel{background:white;border:1.5px solid var(--lav);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 4px 15px #1c56300b}.panel h2{color:var(--dark);margin:0 0 6px;font-size:23px}.hint{color:var(--muted);margin:0 0 16px}.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.word{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdfb;display:flex;justify-content:space-between;gap:8px;align-items:center}.word b{color:var(--dark)}.word small{color:var(--muted)}button{border:0;border-radius:11px;background:var(--green);color:white;padding:10px 15px;font-weight:700;cursor:pointer;font-size:14px}button:hover{background:var(--dark)}button.secondary{background:#e4f3e8;color:var(--dark);border:1px solid #b9ddc3}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.flash{background:#f7f4fc;border:1px solid var(--lav);border-radius:16px;padding:18px;text-align:center;margin-top:14px}.flash .big{font-size:26px;font-weight:800;color:var(--dark);margin:8px}.flash .translation{color:var(--muted);min-height:24px}.quiz-item{padding:14px 0;border-bottom:1px solid var(--line)}.quiz-item:last-child{border:0}.quiz-item p{margin:0 0 8px;font-weight:700}.options{display:flex;gap:8px;flex-wrap:wrap}.options button{background:#f1f6f1;color:var(--ink);border:1px solid var(--line)}.options button.chosen{background:#e4f3e8;border-color:var(--green);color:var(--dark)}.feedback{font-size:13px;margin-top:6px;color:var(--muted)}textarea{width:100%;min-height:150px;padding:14px;border:1.5px solid #cbdccc;border-radius:13px;font:16px/1.6 Arial;resize:vertical;color:var(--ink)}select{padding:9px;border:1px solid #cbdccc;border-radius:9px;background:#fff;color:var(--ink);font:15px Arial}.task{padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task select{margin:5px 4px}.result{padding:12px;border-radius:12px;background:#f3f8f3;margin-top:12px;white-space:pre-line}.stat{display:inline-block;background:#f2f7f2;border-radius:10px;padding:7px 11px;font-size:13px;margin:4px 5px 4px 0}.back{display:inline-block;color:var(--dark);text-decoration:none;font-weight:700;margin:4px 0 10px}.speaking{background:#f7f4fc;border:1px solid var(--lav);padding:14px;border-radius:12px;margin:9px 0}footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}@media(max-width:600px){body{padding:10px}.panel{padding:16px}.word{min-width:0}}
+</style></head>
+<body><main>
+<a class="back" href="index.html">← Каталог 8 класса</a>
+<header class="top"><div class="tag">ENGLISH · GRADE 8 · A2</div><h1>DESCRIBING PEOPLE ✨</h1><div class="sub">Appearance · Personality · Grammar</div><div class="meta">Лексика · карточки · тест · грамматика · speaking · writing</div></header>
+<section class="panel"><h2>Имя ученика</h2><p class="hint">Впиши имя перед началом работы — оно будет указано в отчёте в Telegram.</p><input id="studentName" autocomplete="name" placeholder="Имя ребёнка" style="width:min(100%,420px);padding:12px;border:1px solid #cbdccc;border-radius:10px;font:16px Arial"></section>
+<section class="panel"><h2>1. Vocabulary — Learn the words</h2><p class="hint">Повтори слова по теме «Внешность и характер».</p>
+<details id="wordHelp" class="word-help"><summary>Открыть список слов-подсказок</summary><h3>👀 Appearance — внешность</h3><div class="words">
+<div class="word"><b>tall</b><small>высокий</small></div><div class="word"><b>short</b><small>невысокий</small></div><div class="word"><b>straight hair</b><small>прямые волосы</small></div><div class="word"><b>curly hair</b><small>кудрявые волосы</small></div><div class="word"><b>long hair</b><small>длинные волосы</small></div><div class="word"><b>short hair</b><small>короткие волосы</small></div><div class="word"><b>bald</b><small>лысый</small></div><div class="word"><b>blonde hair</b><small>светлые волосы</small></div><div class="word"><b>dark hair</b><small>тёмные волосы</small></div><div class="word"><b>red hair</b><small>рыжие волосы</small></div><div class="word"><b>a beard</b><small>борода</small></div><div class="word"><b>a moustache</b><small>усы</small></div>
+</div><h3>💛 Personality — характер</h3><div class="words">
+<div class="word"><b>friendly</b><small>дружелюбный</small></div><div class="word"><b>shy</b><small>застенчивый</small></div><div class="word"><b>funny</b><small>весёлый</small></div><div class="word"><b>clever</b><small>умный</small></div><div class="word"><b>kind</b><small>добрый</small></div><div class="word"><b>lazy</b><small>ленивый</small></div><div class="word"><b>hardworking</b><small>трудолюбивый</small></div><div class="word"><b>confident</b><small>уверенный в себе</small></div>
+</div></details><div class="actions"><button onclick="startCards()">Карточки — начать</button></div><div id="cards" class="flash" hidden><div id="cardCount" class="meta"></div><div id="cardWord" class="big"></div><p id="cardPrompt" class="hint">Переведи слово на английский. Подсказок нет.</p><input id="cardAnswer" autocomplete="off" placeholder="Напиши по-английски" style="width:min(100%,420px);padding:12px;border:1px solid #cbdccc;border-radius:10px;font:16px Arial"><div id="cardFeedback" class="feedback"></div><div class="actions" style="justify-content:center"><button onclick="checkCard()">Проверить</button><button class="secondary" onclick="nextCard()">Следующая карточка →</button><button class="secondary" onclick="finishCards()">Завершить карточки</button></div></div></section>
+<section class="panel"><h2>2. Vocabulary quiz</h2><p class="hint">Подсказок и вариантов ответа нет: переведи каждое слово на английский самостоятельно.</p><div id="quiz"></div><div class="actions"><button onclick="checkQuiz()">Проверить</button><button class="secondary" onclick="resetQuiz()">Сбросить</button></div><div id="quizResult" class="result" hidden></div></section>
+<section class="panel"><h2>3. Grammar — Present Simple or Present Continuous?</h2><p class="hint">Вспомни разницу: привычки и факты — Present Simple; действия сейчас и временные ситуации — Present Continuous.</p>
+<div id="grammar"></div><div class="actions"><button onclick="checkGrammar()">Проверить ответы</button><button class="secondary" onclick="resetGrammar()">Сбросить</button></div><div id="grammarResult" class="result" hidden></div>
+</section>
+
+<section class="panel"><h2>4. Translate into English</h2><p class="hint">Переведи предложения. Напиши ответы и нажми «Показать пример» для самопроверки.</p>
+<div class="task">1. Моя сестра обычно носит длинные волосы.<textarea id="tr1" placeholder="My sister..."></textarea><button class="secondary" onclick="showExample('ex1')">Показать пример</button><div id="ex1" class="feedback" hidden>My sister usually has long hair.</div></div>
+<div class="task">2. Сейчас он разговаривает со своим новым другом.<textarea id="tr2" placeholder="He is..."></textarea><button class="secondary" onclick="showExample('ex2')">Показать пример</button><div id="ex2" class="feedback" hidden>He is talking to his new friend now.</div></div>
+<div class="task">3. Вчера мы встретили очень дружелюбную девушку.<textarea id="tr3" placeholder="Yesterday..."></textarea><button class="secondary" onclick="showExample('ex3')">Показать пример</button><div id="ex3" class="feedback" hidden>Yesterday we met a very friendly girl.</div></div>
+</section>
+<section class="panel"><h2>5. Speaking — Talk about a person</h2><p class="hint">Ответь устно. Поля для ответов не нужны — используй вопросы как план.</p>
+<div class="speaking"><b>Describe your best friend.</b><ol><li>What does he / she look like?</li><li>What is he / she like?</li><li>What do you usually do together?</li><li>What is he / she doing these days?</li><li>When did you meet?</li></ol></div>
+<div class="speaking"><b>Compare two people.</b><ol><li>Who is taller / funnier / more confident?</li><li>How are their personalities different?</li><li>Who do you get on with better? Why?</li></ol></div></section>
+<section class="panel"><h2>6. Writing — Describe a person ✍️</h2><p class="hint">Напиши 8–10 предложений о друге или родственнике.</p><div class="stat">Используй: 4+ слова о внешности · 3+ слова о характере · Present Simple · 1 предложение Present Continuous</div>
+<textarea id="writing" placeholder="My friend's name is... He / She is... He / She has got..."></textarea><div><span class="stat" id="sentenceCount">Предложений: 0</span><span class="stat" id="wordCount">Слов: 0</span></div>
+<div class="actions"><button onclick="analyseWriting()">Проверить задание</button><button class="secondary" onclick="copyWriting()">Скопировать текст</button></div><div id="writingResult" class="result" hidden></div></section>
+<section class="panel"><h2>7. Отправить результаты</h2><p class="hint">После выполнения заданий нажми кнопку. Результаты и письменные ответы придут тебе в Telegram.</p><div class="actions"><button id="sendResultButton" onclick="sendResults()">Отправить результат в Telegram</button></div><div id="sendResultStatus" class="result" hidden></div></section>
+<footer>Well done! Keep practising 🌟</footer></main>
+<script>
+const vocab=[["tall","высокий"],["short","невысокий"],["straight hair","прямые волосы"],["curly hair","кудрявые волосы"],["long hair","длинные волосы"],["short hair","короткие волосы"],["bald","лысый"],["blonde hair","светлые волосы"],["dark hair","тёмные волосы"],["red hair","рыжие волосы"],["a beard","борода"],["a moustache","усы"],["friendly","дружелюбный"],["shy","застенчивый"],["funny","весёлый"],["clever","умный"],["kind","добрый"],["lazy","ленивый"],["hardworking","трудолюбивый"],["confident","уверенный в себе"]];
+let order=[],pos=0,cardResults={};
+function startCards(){order=[...vocab.keys()].sort(()=>Math.random()-.5);pos=0;cardResults={};document.getElementById('wordHelp').hidden=true;document.getElementById('cards').hidden=false;renderCard()}
+function finishCards(){document.getElementById('cards').hidden=true;document.getElementById('wordHelp').hidden=false}
+function renderCard(){document.getElementById('cardCount').textContent='Карточка '+(pos+1)+' из '+order.length;document.getElementById('cardWord').textContent=vocab[order[pos]][1];document.getElementById('cardAnswer').value='';document.getElementById('cardFeedback').textContent='';document.getElementById('cardAnswer').focus()}
+function checkCard(){let answer=document.getElementById('cardAnswer').value.trim().toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' '),correct=vocab[order[pos]][0].toLowerCase().replace(/[.,!?]/g,'');let ok=answer===correct;cardResults[order[pos]]={answer:document.getElementById('cardAnswer').value.trim(),correct:vocab[order[pos]][0],ok};document.getElementById('cardFeedback').textContent=ok?'✓ Правильно!':'Пока неверно. Попробуй ещё раз.'}
+function nextCard(){pos=(pos+1)%order.length;renderCard()}
+const qs=[["tall","высокий"],["curly hair","кудрявые волосы"],["bald","лысый"],["a moustache","усы"],["friendly","дружелюбный"],["clever","умный"],["hardworking","трудолюбивый"],["confident","уверенный в себе"]];
+function buildQuiz(){document.getElementById('quiz').innerHTML=qs.map((q,i)=>'<div class="quiz-item"><p>'+(i+1)+'. '+q[1]+'</p><input class="quiz-answer" id="v'+i+'" autocomplete="off" placeholder="Ответ на английском"><div class="feedback" id="vf'+i+'"></div></div>').join('')}
+function checkQuiz(){let n=0,d=0;qs.forEach((q,i)=>{let v=document.getElementById('v'+i).value.trim().toLowerCase().replace(/^a |^an /,'').replace(/\s+/g,' '),correct=q[0].toLowerCase().replace(/^a |^an /,'');if(v){d++;let ok=v===correct;if(ok)n++;document.getElementById('vf'+i).textContent=ok?'✓ Верно':'Неверно. Попробуй ещё раз.'}else{document.getElementById('vf'+i).textContent='Впиши свой ответ.'}});let e=document.getElementById('quizResult');e.hidden=false;e.textContent='Результат: '+n+'/'+qs.length+'. Отвечено: '+d+'.'}
+function resetQuiz(){buildQuiz();document.getElementById('quizResult').hidden=true}
+const grammar=[["She ___ (have) long hair.","has","is having"],["Look! He ___ (talk) to the teacher.","talks","is talking"],["My brother usually ___ (wear) glasses.","wears","is wearing"],["They ___ (not / play) football at the moment.","don't play","aren't playing"],["I ___ (think) she is very kind.","think","am thinking"],["Why ___ you ___ (smile) now?","do / smile","are / smiling"]];
+let ga={};
+function buildGrammar(){document.getElementById('grammar').innerHTML=grammar.map((q,i)=>'<div class="task">'+(i+1)+'. '+q[0]+'<br><select id="g'+i+'"><option value="">Выбери вариант</option><option value="0">'+q[1]+'</option><option value="1">'+q[2]+'</option></select><div class="feedback" id="gf'+i+'"></div></div>').join('')}
+function checkGrammar(){let n=0;grammar.forEach((q,i)=>{let v=document.getElementById('g'+i).value,ok=v===String([0,1,0,1,0,1][i]);if(ok)n++;document.getElementById('gf'+i).textContent=v===''?'Выбери ответ':ok?'✓ Верно':'Правильно: '+q[[0,1,0,1,0,1][i]+1]});let e=document.getElementById('grammarResult');e.hidden=false;e.textContent='Результат: '+n+'/'+grammar.length}
+function resetGrammar(){buildGrammar();document.getElementById('grammarResult').hidden=true}
+function showExample(id){document.getElementById(id).hidden=false}
+const writing=document.getElementById('writing');writing.addEventListener('input',()=>{let t=writing.value.trim(),s=t?t.split(/[.!?]+/).filter(x=>x.trim()).length:0;document.getElementById('sentenceCount').textContent='Предложений: '+s;document.getElementById('wordCount').textContent='Слов: '+(t?t.split(/\s+/).length:0)});
+function analyseWriting(){let t=writing.value.trim(),sent=t?t.split(/[.!?]+/).filter(x=>x.trim()):[],low=t.toLowerCase(),a=['tall','short','straight hair','curly hair','long hair','short hair','bald','blonde hair','dark hair','red hair','beard','moustache'].filter(w=>low.includes(w)).length,p=['friendly','shy','funny','clever','kind','lazy','hardworking','confident'].filter(w=>low.includes(w)).length,pc=/\b(am|is|are)\s+\w+ing\b/i.test(t),checks=[sent.length>=8&&sent.length<=10,a>=4,p>=3,pc],labels=['8–10 предложений','4+ слова по внешности (найдено '+a+')','3+ слова по характеру (найдено '+p+')','Present Continuous'];let e=document.getElementById('writingResult');e.hidden=false;e.textContent=labels.map((x,i)=>(checks[i]?'✓ ':'○ ')+x).join('\n')+'\n\n'+(checks.every(Boolean)?'Отлично! Проверь орфографию и грамматику.':'Доработай пункты без галочки.')}
+function copyWriting(){if(writing.value)navigator.clipboard?.writeText(writing.value).then(()=>alert('Текст скопирован!')).catch(()=>alert('Не удалось скопировать автоматически.'))}
+
+async function sendResults(){
+  const name=document.getElementById('studentName').value.trim();
+  const status=document.getElementById('sendResultStatus');
+  const button=document.getElementById('sendResultButton');
+  if(!name){status.hidden=false;status.textContent='Сначала впиши имя ребёнка в начале рабочего листа.';document.getElementById('studentName').focus();return;}
+  const cardLines = Object.keys(cardResults).length
+    ? Object.entries(cardResults).sort((a,b)=>Number(a[0])-Number(b[0])).map(([idx,r])=>'Карточка ('+vocab[Number(idx)][1]+'): ответ ученика — "'+(r.answer||'пусто')+'"; правильный ответ — "'+r.correct+'"; '+(r.ok?'верно':'неверно')).join('\n')
+    : 'Карточки: пока не выполнялись.';
+  const quizLines = qs.map((q,i)=>{const answer=document.getElementById('v'+i).value.trim();return answer?(i+1)+'. '+q[1]+' → '+answer+' ('+(answer.toLowerCase().replace(/^a |^an /,'').replace(/\s+/g,' ')===q[0].toLowerCase().replace(/^a |^an /,'')?'верно':'неверно')+')':null;}).filter(Boolean);
+  const grammarLines = grammar.map((q,i)=>{const v=document.getElementById('g'+i).value;const selected=v===''?'':q[Number(v)+1];const correctIndex=[0,1,0,1,0,1][i];return selected?(i+1)+'. '+q[0]+' → '+selected+' ('+(Number(v)===correctIndex?'верно':'неверно')+')':null;}).filter(Boolean);
+  const translationLines=[1,2,3].map(i=>{const v=document.getElementById('tr'+i).value.trim();return v?(i+'. '+document.querySelector('#tr'+i).parentElement.childNodes[0].textContent.trim()+' → '+v):null;}).filter(Boolean);
+  const writingText=document.getElementById('writing').value.trim();
+  const writingCheck=document.getElementById('writingResult').hidden?'Проверка ещё не запускалась':document.getElementById('writingResult').textContent;
+  const report=[
+    '1. КАРТОЧКИ (перевод с русского на английский):',
+    cardLines,
+    '',
+    '2. VOCABULARY QUIZ:',
+    quizLines.length?quizLines.join('\n'):'Раздел пока не заполнен.',
+    '',
+    '3. GRAMMAR:',
+    grammarLines.length?grammarLines.join('\n'):'Раздел пока не заполнен.',
+    '',
+    '4. TRANSLATION:',
+    translationLines.length?translationLines.join('\n'):'Раздел пока не заполнен.',
+    '',
+    '5. SPEAKING: устное задание, ответы в листе не записываются.',
+    '',
+    '6. WRITING:',
+    writingText?'Текст ученика:\n'+writingText:'Текст пока не написан.',
+    'Проверка: '+writingCheck
+  ].join('\n');
+  button.disabled=true;button.textContent='Отправляем…';status.hidden=false;status.textContent='Отправляем результаты…';
+  try{
+    const response=await fetch('https://english-quiz-results.vercel.app/api/send-result',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,result:report})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'Ошибка отправки');
+    status.textContent='✓ Результаты отправлены в Telegram!';
+  }catch(error){
+    status.textContent='Не удалось отправить результат: '+error.message+'. Попробуй позже или сообщи преподавателю.';
+  }finally{button.disabled=false;button.textContent='Отправить результат в Telegram';}
+}
+
+buildQuiz();buildGrammar();
+</script></body></html>
