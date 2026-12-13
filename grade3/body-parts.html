@@ -143,14 +143,14 @@ document.getElementById('finish').addEventListener('click',async()=>{
   total++;const input=document.getElementById('translation-'+i),value=input.value.trim(),ok=norm(value)===norm(item.a);if(ok)score++;
   input.disabled=true;const fb=document.getElementById('fb-translation-'+i);
   fb.textContent=(ok?'✓ Верно! ':'✗ Правильный ответ: ')+item.a;fb.style.color=ok?'#176b3e':'#b04468';
-  details.push({section:'Перевод предложений',question:item.q,selected:value||'Нет ответа',correctAnswer:item.a,isCorrect:ok});
+  details.push({section:'Перевод предложений',question:item.q,selected:value||'Нет ответа',answer:item.a,correct:item.a,correctAnswer:item.a,isCorrect:ok});
  });
  bodyWords.forEach((item,i)=>{
   total++;const chosen=answers.get('bodyWords:'+i)||'';
   const ok=norm(chosen)===norm(item.a);if(ok)score++;
   const fb=document.getElementById('fb-bodyWords-'+i);
   if(!chosen){fb.textContent='Правильный ответ: '+item.a+'.';fb.style.color='#b04468';}
-  details.push({section:'Части тела — слова',question:item.q,selected:chosen||'Нет ответа',correctAnswer:item.a,isCorrect:ok});
+  details.push({section:'Части тела — слова',question:item.q,selected:chosen||'Нет ответа',answer:item.a,correct:item.a,correctAnswer:item.a,isCorrect:ok});
  });
  document.querySelectorAll('.option').forEach(b=>b.disabled=true);
  const result=document.getElementById('result');result.style.display='block';result.textContent='Твой результат: '+score+' из '+total+' 🌟';
