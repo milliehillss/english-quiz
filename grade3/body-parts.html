@@ -10,6 +10,7 @@
 header{text-align:center;padding:12px 0 18px}.tag{font-size:13px;letter-spacing:.08em;font-weight:800;color:var(--green)}
 h1{font-size:clamp(27px,7vw,36px);line-height:1.12;margin:8px 0 10px;color:var(--green-dark)}
 header p{margin:0 auto;color:var(--ink);background:#e4f3e8;border:2px solid var(--green);border-radius:14px;padding:12px;font-size:15px}
+.hints{margin:14px 0 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px;text-align:left}.hints h2{font-size:16px;margin:0 0 9px;color:var(--green-dark);text-align:center}.hint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.hint{background:var(--pale);border-radius:9px;padding:8px 10px;font-size:14px}.example{margin:12px 0 0;padding:11px;background:#fff3f7;border-radius:10px;font-size:14px;line-height:1.5}.example strong{color:var(--green-dark)}
 .panel{background:#fff;border:2px solid var(--pink);border-radius:17px;padding:17px 15px;margin:15px 0;box-shadow:0 3px 0 #f1d8e2;overflow:hidden}
 .panel h2{font-size:17px;margin:-17px -15px 14px;padding:13px 16px;background:var(--pink);color:#fff}
 .note{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 12px}
@@ -35,6 +36,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 <div class="tag">АНГЛИЙСКИЙ ЯЗЫК · 3 КЛАСС · ЗАДАНИЕ 3</div>
 <h1>Let's practise! ⭐</h1>
 <p>Повторим this / that / these / those и названия частей тела. Выполни два упражнения!</p>
+<div class="hints">
+<h2>Запомни подсказки</h2>
+<div class="hint-grid">
+<div class="hint"><strong>This</strong> — это (рядом, один предмет)</div>
+<div class="hint"><strong>That</strong> — тот / то (далеко, один предмет)</div>
+<div class="hint"><strong>These</strong> — эти (рядом, несколько)</div>
+<div class="hint"><strong>Those</strong> — те (далеко, несколько)</div>
+</div>
+<div class="example"><strong>Пример:</strong> This ball is big. — Это мяч большой.<br>
+<strong>Как составить:</strong> This (это) + ball (мяч) + is (глагол to be) + big (большой).<br>
+<strong>Запомни:</strong> is — с одним предметом; are — с несколькими: These balls are big.</div>
+</div>
 </header>
 <section class="panel">
 <h2>Имя ученика</h2>
@@ -65,7 +78,7 @@ const translations=[
 {q:'3. Эти три мяча зелёные.',a:'These three balls are green.'},
 {q:'4. Те машины цветные.',a:'Those cars are colourful.'},
 {q:'5. Этот вертолёт жёлтый.',a:'This helicopter is yellow.'},
-{q:'6. Те американские горки большие.',a:'Those roller coasters are big.'},
+{q:'6. Те книги большие.',a:'Those books are big.'},
 {q:'7. Та кукла маленькая.',a:'That doll is small.'}
 ];
 const bodyWords=[
