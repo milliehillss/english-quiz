@@ -10,6 +10,7 @@
 <body><main>
 <a class="back" href="index.html">← Grade 8 catalogue</a>
 <header class="top"><div class="tag">ENGLISH · GRADE 8 · A2</div><h1>YOUR LIFESTYLE AND PERSONALITY</h1><div class="sub">Activities · Personality</div><p class="hint">Learn the words, then write your own answers.</p></header>
+<section class="panel"><h2>Student name</h2><p class="hint">Впиши имя ученика, чтобы учитель мог понять, чьи результаты пришли.</p><input id="studentName" autocomplete="name" placeholder="Имя ученика" style="width:min(100%,420px);padding:12px;border:1px solid #cbdccc;border-radius:10px;font:16px Arial"></section>
 <section class="panel"><h2>1. Learn the words</h2><div id="studyMode"><p class="hint">Сначала изучи слова: нажимай «Показать перевод», чтобы увидеть значение. Когда будешь готов(а), нажми «Начать проверку».</p>
 <div class="flash"><div class="progress" id="cardProgress">Card 1 of 16</div><div class="word" id="cardWord">go cycling</div><div class="translation" id="cardTranslation">Нажми «Показать перевод»</div><div class="actions"><button id="revealBtn" onclick="reveal()">Показать перевод</button><button class="secondary" onclick="nextCard()">Следующая →</button><button class="secondary" onclick="shuffleCards()">Перемешать</button></div></div>
 <div class="actions"><button onclick="startTest()">Начать проверку</button></div></div>
@@ -21,18 +22,19 @@
 <div class="question"><h3>3. Which activities would you like to try?</h3><p class="small">Какие занятия ты хотел(а) бы попробовать? Напиши минимум 2 предложения.</p><textarea lang="en" spellcheck="true" id="answer3" placeholder="I would like to try..."></textarea></div>
 <div class="actions"><button onclick="checkAnswers()">Check my answers</button><button class="secondary" onclick="clearAnswers()">Clear answers</button></div><div id="results" class="result" hidden></div></section>
 
+<section class="panel"><h2>3. Send your results to the teacher</h2><p class="hint">Когда закончишь задания, нажми кнопку. Учитель получит имя, результат словарной проверки и твои письменные ответы в Telegram.</p><div class="actions"><button id="sendResultButton" onclick="sendResults()">Отправить результат учителю</button></div><div id="sendResultStatus" class="result" hidden></div></section>
 <footer>Well done! Keep practising 🌟</footer></main>
 <script>
 const cards=[["go cycling","кататься на велосипеде"],["go hiking","ходить в походы"],["go camping","ходить с палатками"],["go swimming","плавать"],["go kite flying","запускать воздушного змея"],["take photos","фотографировать"],["draw and paint","рисовать"],["hang out with friends","проводить время с друзьями"],["sociable","общительный"],["active","активный"],["creative","творческий"],["adventurous","любящий приключения"],["curious","любознательный"],["patient","терпеливый"],["friendly","дружелюбный"],["hardworking","трудолюбивый"]];
-let deck=[...cards.keys()],index=0,shown=false,testIndex=0,checked=false,correct=0;
+let deck=[...cards.keys()],index=0,shown=false,testIndex=0,checked=false,correct=0,testAnswers=[];
 const accepted=[["go cycling"],["go hiking"],["go camping"],["go swimming"],["go kite flying","fly a kite"],["take photos","take photographs"],["draw and paint","draw and painting"],["hang out with friends"],["sociable"],["active"],["creative"],["adventurous"],["curious"],["patient"],["friendly"],["hardworking","hard-working"]];
 function renderCard(){document.getElementById('cardProgress').textContent='Card '+(index+1)+' of '+deck.length;document.getElementById('cardWord').textContent=cards[deck[index]][0];document.getElementById('cardTranslation').textContent=shown?cards[deck[index]][1]:'Нажми «Показать перевод»';document.getElementById('revealBtn').textContent=shown?'Скрыть перевод':'Показать перевод'}
 function reveal(){shown=!shown;renderCard()}
 function nextCard(){index=(index+1)%deck.length;shown=false;renderCard()}
 function shuffleCards(){deck.sort(()=>Math.random()-.5);index=0;shown=false;renderCard()}
-function startTest(){testIndex=0;correct=0;checked=false;document.getElementById('studyMode').hidden=true;document.getElementById('testMode').hidden=false;renderTest();document.getElementById('testAnswer').focus()}
+function startTest(){testIndex=0;correct=0;testAnswers=[];checked=false;document.getElementById('studyMode').hidden=true;document.getElementById('testMode').hidden=false;renderTest();document.getElementById('testAnswer').focus()}
 function renderTest(){document.getElementById('testProgress').textContent='Word '+(testIndex+1)+' of '+cards.length;document.getElementById('testPrompt').textContent=cards[testIndex][1];document.getElementById('testAnswer').value='';document.getElementById('testFeedback').textContent='';document.getElementById('checkWordBtn').hidden=false;document.getElementById('nextWordBtn').hidden=true;document.getElementById('testAnswer').disabled=false;checked=false}
-function checkWord(){if(checked)return;const answer=document.getElementById('testAnswer').value.trim().toLowerCase().replace(/\s+/g,' ');if(!answer){document.getElementById('testFeedback').textContent='Сначала напиши ответ.';return}checked=true;const ok=accepted[testIndex].includes(answer);if(ok){correct++;document.getElementById('testFeedback').textContent='Верно!';document.getElementById('testFeedback').className='small good'}else{document.getElementById('testFeedback').textContent='Пока неверно. Попробуй вспомнить и повторить слово.';document.getElementById('testFeedback').className='small bad'}document.getElementById('testAnswer').disabled=true;document.getElementById('checkWordBtn').hidden=true;document.getElementById('nextWordBtn').hidden=false;document.getElementById('nextWordBtn').textContent=testIndex===cards.length-1?'Показать результат':'Следующее →'}
+function checkWord(){if(checked)return;const answer=document.getElementById('testAnswer').value.trim().toLowerCase().replace(/\s+/g,' ');if(!answer){document.getElementById('testFeedback').textContent='Сначала напиши ответ.';return}checked=true;const ok=accepted[testIndex].includes(answer);testAnswers[testIndex]={prompt:cards[testIndex][1],answer:document.getElementById("testAnswer").value.trim(),expected:cards[testIndex][0],correct:ok};if(ok){correct++;document.getElementById('testFeedback').textContent='Верно!';document.getElementById('testFeedback').className='small good'}else{document.getElementById('testFeedback').textContent='Пока неверно. Попробуй вспомнить и повторить слово.';document.getElementById('testFeedback').className='small bad'}document.getElementById('testAnswer').disabled=true;document.getElementById('checkWordBtn').hidden=true;document.getElementById('nextWordBtn').hidden=false;document.getElementById('nextWordBtn').textContent=testIndex===cards.length-1?'Показать результат':'Следующее →'}
 function nextTestWord(){if(!checked)return;if(testIndex<cards.length-1){testIndex++;renderTest();document.getElementById('testAnswer').focus()}else{document.getElementById('testProgress').textContent='Проверка завершена';document.getElementById('testPrompt').textContent='Готово!';document.getElementById('testAnswer').hidden=true;document.getElementById('testFeedback').hidden=true;document.getElementById('nextWordBtn').hidden=true;document.getElementById('testFinal').hidden=false;document.getElementById('testFinal').textContent='Твой результат: '+correct+' из '+cards.length+'.';}}
 const misspellings={"cyceling":"cycling","cyclng":"cycling","hikking":"hiking","hicking":"hiking","campingg":"camping","swiming":"swimming","swiming":"swimming","fotographs":"photographs","freinds":"friends","frends":"friends","sociabel":"sociable","sociablee":"sociable","creativ":"creative","adventerous":"adventurous","adventurouss":"adventurous","curius":"curious","patent":"patient","frendly":"friendly","hardworkingg":"hardworking","becouse":"because","becaus":"because","wich":"which","activites":"activities","activtys":"activities","enjoiy":"enjoy","enjoys":"enjoy","frend":"friend","swiming":"swimming","fotograph":"photograph"};
 const known=new Set(("i enjoy like love prefer would like to try want to go take photos draw and paint hang out with friends cycling hiking camping swimming kite flying activities friends my with do does did we they you he she it usually often sometimes together also because and but very really much active sociable creative adventurous curious patient friendly hardworking is are am have has go goes play plays relaxing fun interesting exciting photos a lot of").split(" "));
@@ -52,6 +54,36 @@ if(/\bi am go\b|\bi goes\b|\bi enjoys\b|\bwe goes\b|\bthey goes\b/i.test(trim))i
 if(/\b(enjoy|like|love)\s+to\s+(cycling|hiking|camping|swimming|taking|drawing)\b/i.test(trim))issues.push('После "enjoy" используй -ing, а после "would like to" — начальную форму глагола.');
 return [...new Set(issues)];}
 function checkAnswers(){let all=[1,2,3].map(n=>({n,issues:checkSentence(document.getElementById('answer'+n).value,n)}));let out=all.map(x=>{let label=x.issues.length?'Нужно исправить:':'Базовая проверка пройдена.';return 'Вопрос '+x.n+': '+label+(x.issues.length?'\n• '+x.issues.join('\n• '):'\nПроверь ещё раз самостоятельно пунктуацию и смысл.')}).join('\n\n');let el=document.getElementById('results');el.textContent=out;el.hidden=false}
+
+async function sendResults(){
+ const name=document.getElementById('studentName').value.trim();
+ const button=document.getElementById('sendResultButton');
+ const status=document.getElementById('sendResultStatus');
+ if(!name){status.hidden=false;status.textContent='Сначала впиши имя ученика.';document.getElementById('studentName').focus();return;}
+ const cardReport=testAnswers.map((x,i)=>x?(i+1+'. '+x.prompt+' → '+x.answer+' — '+(x.correct?'верно':'правильный ответ: '+x.expected)):null).filter(Boolean);
+ const answers=[1,2,3].map(n=>({n,text:document.getElementById('answer'+n).value.trim()})).filter(x=>x.text);
+ const report=[
+ 'YOUR LIFESTYLE AND PERSONALITY — GRADE 8',
+ '',
+ 'VOCABULARY TRANSLATION TEST:',
+ cardReport.length?cardReport.join('\n'):'Проверка слов ещё не начата.',
+ 'Результат: '+correct+' из '+testAnswers.filter(Boolean).length+' отвеченных слов.',
+ '',
+ 'WRITTEN ANSWERS:',
+ ...answers.map(x=>'Вопрос '+x.n+':\n'+x.text),
+ '',
+ 'ANSWER CHECK:',
+ document.getElementById('results').hidden?'Проверка письменных ответов не запускалась.':document.getElementById('results').textContent
+ ].join('\n');
+ button.disabled=true;button.textContent='Отправляем…';status.hidden=false;status.textContent='Отправляем результаты…';
+ try{
+  const response=await fetch('https://english-quiz-results.vercel.app/api/send-result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,result:report})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Ошибка отправки');
+  status.textContent='✓ Результаты отправлены учителю в Telegram!';
+ }catch(error){status.textContent='Не удалось отправить результат: '+error.message+'. Попробуй позже.';}
+ finally{button.disabled=false;button.textContent='Отправить результат учителю';}
+}
 function clearAnswers(){[1,2,3].forEach(n=>document.getElementById('answer'+n).value='');document.getElementById('results').hidden=true}
 renderCard();
 </script></body></html>
