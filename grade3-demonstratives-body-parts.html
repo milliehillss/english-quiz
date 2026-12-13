@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 3 · This / That / These / Those + Body Parts · 3 класс</title>
+<style>
+:root{--ink:#203d2d;--muted:#75877b;--green:#159b58;--green-dark:#176b3e;--mint:#e1f4e9;--pale:#f4f8f1;--pink:#e85b91;--line:#dce9df;--lavender:#e5ddf5}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--pale);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}main{max-width:560px;margin:0 auto}
+header{text-align:center;padding:12px 0 18px}.tag{font-size:13px;letter-spacing:.08em;font-weight:800;color:var(--green)}
+h1{font-size:clamp(27px,7vw,36px);line-height:1.12;margin:8px 0 10px;color:var(--green-dark)}
+header p{margin:0 auto;color:var(--ink);background:#e4f3e8;border:2px solid var(--green);border-radius:14px;padding:12px;font-size:15px}
+.panel{background:#fff;border:2px solid var(--pink);border-radius:17px;padding:17px 15px;margin:15px 0;box-shadow:0 3px 0 #f1d8e2;overflow:hidden}
+.panel h2{font-size:17px;margin:-17px -15px 14px;padding:13px 16px;background:var(--pink);color:#fff}
+.note{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 12px}
+.task{padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}
+.question{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 10px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{width:100%;min-height:45px;border:2px solid var(--lavender);background:#fff;border-radius:12px;padding:10px;font-size:15px;color:var(--ink);cursor:pointer}
+.option:hover{border-color:var(--green)}.option.correct{background:var(--mint);border-color:var(--green);font-weight:700}.option.wrong{background:#fff0f2;border-color:var(--pink)}
+.option:disabled{cursor:default;opacity:1}
+.answer{width:100%;padding:13px;border:2px solid var(--lavender);border-radius:12px;font-size:16px;color:var(--ink);background:#fff}
+.feedback{font-size:13px;min-height:18px;margin-top:7px;line-height:1.4}
+#studentName{width:100%;padding:13px;border:2px solid var(--lavender);border-radius:12px;font-size:16px;color:var(--ink);background:#fff}
+button.primary{width:100%;border:0;border-radius:14px;padding:15px 18px;font-weight:700;font-size:16px;cursor:pointer;background:#f4b4ca;color:#fff;box-shadow:0 3px 0 #e9d7de}
+button.primary:disabled{opacity:.55;cursor:default}
+#result{display:none;font-size:17px;font-weight:700;padding:16px;background:var(--mint);color:var(--green-dark);border-radius:14px;margin-top:12px}
+#sendStatus{text-align:center;color:#69778d;font-size:14px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(min-width:700px){body{padding:24px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="tag">АНГЛИЙСКИЙ ЯЗЫК · 3 КЛАСС · ЗАДАНИЕ 3</div>
+<h1>Let's practise! ⭐</h1>
+<p>Повторим this / that / these / those и выучим названия частей тела. Выбирай ответы внимательно!</p>
+</header>
+<section class="panel">
+<h2>Имя ученика</h2>
+<p class="note">Напиши своё имя, чтобы учитель знал, кто выполнил задание.</p>
+<input id="studentName" type="text" placeholder="Имя ученика">
+</section>
+<section class="panel">
+<h2>1. Переведи предложения</h2>
+<p class="note">Переведи предложения с русского на английский. Напиши полное предложение.</p>
+<div id="translations"></div>
+</section>
+<section class="panel">
+<h2>2. Части тела — выбери слово</h2>
+<p class="note">Выбери английское слово, которое подходит к русскому.</p>
+<div id="bodyWords"></div>
+</section>
+<section class="panel">
+<h2>3. Вставь нужное слово</h2>
+<p class="note">Выбери часть тела, которая подходит по смыслу.</p>
+<div id="bodySentences"></div>
+</section>
+<div style="margin:20px 0">
+<button class="primary" id="finish">Завершить и отправить результат учителю</button>
+<div id="sendStatus" aria-live="polite"></div>
+</div>
+<div id="result" role="status" aria-live="polite"></div>
+<footer>Молодец! Продолжай учить английский! 🌈</footer>
+</main>
+<script>
+const translations=[
+{q:'1. Эта книга новая.',a:'This book is new.'},
+{q:'2. Та собака большая.',a:'That dog is big.'},
+{q:'3. Эти яблоки красные.',a:'These apples are red.'},
+{q:'4. Те машины синие.',a:'Those cars are blue.'},
+{q:'5. Это мой мяч.',a:'This is my ball.'},
+{q:'6. Та кошка маленькая.',a:'That cat is small.'},
+{q:'7. Эти карандаши жёлтые.',a:'These pencils are yellow.'}
+];
+const bodyWords=[
+{q:'1. Голова',opts:['head','hand','hair'],a:'head'},
+{q:'2. Волосы',opts:['eyes','hair','ears'],a:'hair'},
+{q:'3. Лицо',opts:['face','body','mouth'],a:'face'},
+{q:'4. Нос',opts:['nose','eyes','arm'],a:'nose'},
+{q:'5. Рот',opts:['mouth','nose','hand'],a:'mouth'},
+{q:'6. Глаза',opts:['ears','eyes','legs'],a:'eyes'},
+{q:'7. Уши',opts:['arms','hair','ears'],a:'ears'},
+{q:'8. Нога',opts:['leg','arm','head'],a:'leg'},
+{q:'9. Рука (от плеча до кисти)',opts:['hand','arm','body'],a:'arm'},
+{q:'10. Кисть руки',opts:['hand','face','leg'],a:'hand'},
+{q:'11. Тело',opts:['body','head','hair'],a:'body'}
+];
+const bodySentences=[
+{q:'1. I see with my ___.',opts:['eyes','ears','hands'],a:'eyes'},
+{q:'2. I hear with my ___.',opts:['nose','ears','legs'],a:'ears'},
+{q:'3. I smell with my ___.',opts:['mouth','nose','eyes'],a:'nose'},
+{q:'4. I eat with my ___.',opts:['mouth','hair','arms'],a:'mouth'},
+{q:'5. I have ten fingers on my two ___.',opts:['legs','hands','ears'],a:'hands'},
+{q:'6. I walk with my ___.',opts:['legs','eyes','arms'],a:'legs'},
+{q:'7. I have a head, arms, legs and a ___.',opts:['body','nose','hand'],a:'body'},
+{q:'8. My ___ is on my head.',opts:['hair','mouth','leg'],a:'hair'}
+];
+const WEBHOOK='https://script.google.com/macros/s/AKfycbyTfcFy04_nknCXaI1bhrIi19NRu_jGHfF8IoqnlxBwSLS3vq3kaw62qME0J2dgGcKxAw/exec';
+const answers=new Map();let submitted=false;
+const norm=s=>s.toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+function renderChoices(group,id){
+ const root=document.getElementById(id);
+ group.forEach((item,i)=>{
+  const wrap=document.createElement('div');wrap.className='task';
+  const q=document.createElement('div');q.className='question';q.textContent=item.q;wrap.appendChild(q);
+  const opts=document.createElement('div');opts.className='options';
+  item.opts.forEach(opt=>{
+   const b=document.createElement('button');b.type='button';b.className='option';b.textContent=opt;
+   b.addEventListener('click',()=>choose(id,i,opt,b));opts.appendChild(b);
+  });
+  wrap.appendChild(opts);
+  const fb=document.createElement('div');fb.className='feedback';fb.id='fb-'+id+'-'+i;wrap.appendChild(fb);
+  root.appendChild(wrap);
+ });
+}
+function choose(group,i,value,button){
+ if(submitted||answers.has(group+':'+i))return;
+ answers.set(group+':'+i,value);
+ const item=(group==='bodyWords'?bodyWords:bodySentences)[i];
+ const wrap=button.closest('.task');
+ wrap.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===item.a)b.classList.add('correct');});
+ const ok=norm(value)===norm(item.a);if(!ok)button.classList.add('wrong');
+ const fb=wrap.querySelector('.feedback');fb.textContent=ok?'✓ Верно!':'✗ Правильный ответ: '+item.a+'.';
+ fb.style.color=ok?'#176b3e':'#b04468';
+}
+function renderTranslations(){
+ const root=document.getElementById('translations');
+ translations.forEach((item,i)=>{
+  const wrap=document.createElement('div');wrap.className='task';
+  const q=document.createElement('div');q.className='question';q.textContent=item.q;
+  const input=document.createElement('input');input.className='answer';input.id='translation-'+i;input.placeholder='Напиши перевод на английском';input.autocomplete='off';
+  const fb=document.createElement('div');fb.className='feedback';fb.id='fb-translation-'+i;
+  wrap.append(q,input,fb);root.appendChild(wrap);
+ });
+}
+renderTranslations();renderChoices(bodyWords,'bodyWords');renderChoices(bodySentences,'bodySentences');
+document.getElementById('finish').addEventListener('click',async()=>{
+ if(submitted)return;
+ const name=document.getElementById('studentName').value.trim(),status=document.getElementById('sendStatus');
+ if(!name){status.textContent='Сначала напиши имя ученика.';document.getElementById('studentName').focus();return;}
+ submitted=true;document.getElementById('finish').disabled=true;
+ let score=0,total=0;const details=[];
+ translations.forEach((item,i)=>{
+  total++;const input=document.getElementById('translation-'+i),value=input.value.trim(),ok=norm(value)===norm(item.a);if(ok)score++;
+  input.disabled=true;const fb=document.getElementById('fb-translation-'+i);
+  fb.textContent=(ok?'✓ Верно! ':'✗ Правильный ответ: ')+item.a;fb.style.color=ok?'#176b3e':'#b04468';
+  details.push({section:'Перевод предложений',question:item.q,selected:value||'Нет ответа',correctAnswer:item.a,isCorrect:ok});
+ });
+ [['Части тела — слова',bodyWords],['Части тела — предложения',bodySentences]].forEach(([section,items])=>{
+  items.forEach((item,i)=>{
+   total++;const chosen=answers.get((section==='Части тела — слова'?'bodyWords':'bodySentences')+':'+i)||'';
+   const ok=norm(chosen)===norm(item.a);if(ok)score++;
+   const fb=document.getElementById('fb-'+(section==='Части тела — слова'?'bodyWords':'bodySentences')+'-'+i);
+   if(!chosen){fb.textContent='Правильный ответ: '+item.a+'.';fb.style.color='#b04468';}
+   details.push({section,question:item.q,selected:chosen||'Нет ответа',correctAnswer:item.a,isCorrect:ok});
+  });
+ });
+ document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+ const result=document.getElementById('result');result.style.display='block';result.textContent='Твой результат: '+score+' из '+total+' 🌟';
+ status.textContent='Отправляем ответы учителю…';
+ const payload={name,quiz:'3 класс — Задание 3: Demonstratives + Body Parts',score:score+'/'+total,answers:details};
+ try{await fetch(WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});status.textContent='Результат отправлен учителю. Спасибо за работу!';}
+ catch(e){status.textContent='Не удалось отправить результат. Проверь интернет.';}
+});
+</script>
+</body></html>
