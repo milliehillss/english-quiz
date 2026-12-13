@@ -34,7 +34,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 <header>
 <div class="tag">АНГЛИЙСКИЙ ЯЗЫК · 3 КЛАСС · ЗАДАНИЕ 3</div>
 <h1>Let's practise! ⭐</h1>
-<p>Повторим this / that / these / those и выучим названия частей тела. Выбирай ответы внимательно!</p>
+<p>Повторим this / that / these / those и названия частей тела. Выполни два упражнения!</p>
 </header>
 <section class="panel">
 <h2>Имя ученика</h2>
@@ -51,11 +51,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 <p class="note">Выбери английское слово, которое подходит к русскому.</p>
 <div id="bodyWords"></div>
 </section>
-<section class="panel">
-<h2>3. Вставь нужное слово</h2>
-<p class="note">Выбери часть тела, которая подходит по смыслу.</p>
-<div id="bodySentences"></div>
-</section>
 <div style="margin:20px 0">
 <button class="primary" id="finish">Завершить и отправить результат учителю</button>
 <div id="sendStatus" aria-live="polite"></div>
@@ -65,13 +60,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 </main>
 <script>
 const translations=[
-{q:'1. Эта книга новая.',a:'This book is new.'},
-{q:'2. Та собака большая.',a:'That dog is big.'},
-{q:'3. Эти яблоки красные.',a:'These apples are red.'},
-{q:'4. Те машины синие.',a:'Those cars are blue.'},
-{q:'5. Это мой мяч.',a:'This is my ball.'},
-{q:'6. Та кошка маленькая.',a:'That cat is small.'},
-{q:'7. Эти карандаши жёлтые.',a:'These pencils are yellow.'}
+{q:'1. Этот подарок большой.',a:'This present is big.'},
+{q:'2. Та машина красная.',a:'That car is red.'},
+{q:'3. Эти три мяча зелёные.',a:'These three balls are green.'},
+{q:'4. Те машины цветные.',a:'Those cars are colourful.'},
+{q:'5. Этот вертолёт жёлтый.',a:'This helicopter is yellow.'},
+{q:'6. Те американские горки большие.',a:'Those roller coasters are big.'},
+{q:'7. Та кукла маленькая.',a:'That doll is small.'}
 ];
 const bodyWords=[
 {q:'1. Голова',opts:['head','hand','hair'],a:'head'},
@@ -85,16 +80,6 @@ const bodyWords=[
 {q:'9. Рука (от плеча до кисти)',opts:['hand','arm','body'],a:'arm'},
 {q:'10. Кисть руки',opts:['hand','face','leg'],a:'hand'},
 {q:'11. Тело',opts:['body','head','hair'],a:'body'}
-];
-const bodySentences=[
-{q:'1. I see with my ___.',opts:['eyes','ears','hands'],a:'eyes'},
-{q:'2. I hear with my ___.',opts:['nose','ears','legs'],a:'ears'},
-{q:'3. I smell with my ___.',opts:['mouth','nose','eyes'],a:'nose'},
-{q:'4. I eat with my ___.',opts:['mouth','hair','arms'],a:'mouth'},
-{q:'5. I have ten fingers on my two ___.',opts:['legs','hands','ears'],a:'hands'},
-{q:'6. I walk with my ___.',opts:['legs','eyes','arms'],a:'legs'},
-{q:'7. I have a head, arms, legs and a ___.',opts:['body','nose','hand'],a:'body'},
-{q:'8. My ___ is on my head.',opts:['hair','mouth','leg'],a:'hair'}
 ];
 const WEBHOOK='https://script.google.com/macros/s/AKfycbyTfcFy04_nknCXaI1bhrIi19NRu_jGHfF8IoqnlxBwSLS3vq3kaw62qME0J2dgGcKxAw/exec';
 const answers=new Map();let submitted=false;
@@ -117,7 +102,7 @@ function renderChoices(group,id){
 function choose(group,i,value,button){
  if(submitted||answers.has(group+':'+i))return;
  answers.set(group+':'+i,value);
- const item=(group==='bodyWords'?bodyWords:bodySentences)[i];
+ const item=bodyWords[i];
  const wrap=button.closest('.task');
  wrap.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===item.a)b.classList.add('correct');});
  const ok=norm(value)===norm(item.a);if(!ok)button.classList.add('wrong');
@@ -134,7 +119,7 @@ function renderTranslations(){
   wrap.append(q,input,fb);root.appendChild(wrap);
  });
 }
-renderTranslations();renderChoices(bodyWords,'bodyWords');renderChoices(bodySentences,'bodySentences');
+renderTranslations();renderChoices(bodyWords,'bodyWords');
 document.getElementById('finish').addEventListener('click',async()=>{
  if(submitted)return;
  const name=document.getElementById('studentName').value.trim(),status=document.getElementById('sendStatus');
@@ -147,14 +132,12 @@ document.getElementById('finish').addEventListener('click',async()=>{
   fb.textContent=(ok?'✓ Верно! ':'✗ Правильный ответ: ')+item.a;fb.style.color=ok?'#176b3e':'#b04468';
   details.push({section:'Перевод предложений',question:item.q,selected:value||'Нет ответа',correctAnswer:item.a,isCorrect:ok});
  });
- [['Части тела — слова',bodyWords],['Части тела — предложения',bodySentences]].forEach(([section,items])=>{
-  items.forEach((item,i)=>{
-   total++;const chosen=answers.get((section==='Части тела — слова'?'bodyWords':'bodySentences')+':'+i)||'';
-   const ok=norm(chosen)===norm(item.a);if(ok)score++;
-   const fb=document.getElementById('fb-'+(section==='Части тела — слова'?'bodyWords':'bodySentences')+'-'+i);
-   if(!chosen){fb.textContent='Правильный ответ: '+item.a+'.';fb.style.color='#b04468';}
-   details.push({section,question:item.q,selected:chosen||'Нет ответа',correctAnswer:item.a,isCorrect:ok});
-  });
+ bodyWords.forEach((item,i)=>{
+  total++;const chosen=answers.get('bodyWords:'+i)||'';
+  const ok=norm(chosen)===norm(item.a);if(ok)score++;
+  const fb=document.getElementById('fb-bodyWords-'+i);
+  if(!chosen){fb.textContent='Правильный ответ: '+item.a+'.';fb.style.color='#b04468';}
+  details.push({section:'Части тела — слова',question:item.q,selected:chosen||'Нет ответа',correctAnswer:item.a,isCorrect:ok});
  });
  document.querySelectorAll('.option').forEach(b=>b.disabled=true);
  const result=document.getElementById('result');result.style.display='block';result.textContent='Твой результат: '+score+' из '+total+' 🌟';
