@@ -96,7 +96,7 @@ document.getElementById('finish').addEventListener('click',async()=>{
   const feedback=document.getElementById('feedback-'+i);
   feedback.textContent=(correct?'✓ Верно! ':'✗ Правильный ответ: ')+task.a;
   feedback.style.color=correct?'#176b3e':'#b04468';
-  details.push({question:task.q,selected:selected||'Нет ответа',answer:task.a,correct:task.a,isCorrect:correct});
+  details.push({question:task.q,selected:selected||'Нет ответа',answer:task.a,correct:task.a,correctAnswer:task.a,isCorrect:correct});
  });
  document.getElementById('result').style.display='block';
  document.getElementById('result').textContent='Твой результат: '+score+' из '+tasks.length+' 🌟';
