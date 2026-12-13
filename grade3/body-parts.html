@@ -143,7 +143,7 @@ document.getElementById('finish').addEventListener('click',async()=>{
   total++;const input=document.getElementById('translation-'+i),value=input.value.trim(),ok=norm(value)===norm(item.a);if(ok)score++;
   input.disabled=true;const fb=document.getElementById('fb-translation-'+i);
   fb.textContent=(ok?'✓ Верно! ':'✗ Правильный ответ: ')+item.a;fb.style.color=ok?'#176b3e':'#b04468';
-  details.push({section:'Перевод предложений',question:item.q,selected:value||'Нет ответа',answer:item.a,correct:item.a,correctAnswer:item.a,isCorrect:ok});
+  details.push({section:'Перевод предложений',question:item.q,selected:value||'Нет ответа',answer:item.a,correct:item.a,correctAnswer:item.a,correct_answer:item.a,rightAnswer:item.a,expectedAnswer:item.a,expected:item.a,solution:item.a,isCorrect:ok});
  });
  bodyWords.forEach((item,i)=>{
   total++;const chosen=answers.get('bodyWords:'+i)||'';
@@ -155,7 +155,7 @@ document.getElementById('finish').addEventListener('click',async()=>{
  document.querySelectorAll('.option').forEach(b=>b.disabled=true);
  const result=document.getElementById('result');result.style.display='block';result.textContent='Твой результат: '+score+' из '+total+' 🌟';
  status.textContent='Отправляем ответы учителю…';
- const payload={name,quiz:'3 класс — Задание 3: Demonstratives + Body Parts',score:score+'/'+total,answers:details};
+ const payload={name,quiz:'3 класс — Задание 3: Demonstratives + Body Parts',score:score+'/'+total,answers:details,details};
  try{await fetch(WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});status.textContent='Результат отправлен учителю. Спасибо за работу!';}
  catch(e){status.textContent='Не удалось отправить результат. Проверь интернет.';}
 });
